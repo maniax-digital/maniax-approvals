@@ -50,7 +50,7 @@ main{padding:26px 0 60px}section{margin-top:30px}section>h2+*{margin-top:12px}
 .card{align-self:center;justify-self:center;width:min(100%,460px);background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 2px 14px #072b3d1f;display:grid;gap:14px}.card[hidden]{display:none}.card label{font-size:14px;font-weight:500}.card input{display:block;width:100%;margin-top:4px}
 body.in #login,body.out #app{display:none}
 @media(max-width:800px){#login{grid-template-columns:minmax(0,1fr);align-content:start}.hero{padding:24px}}
-@media(max-width:700px){.who{display:none}#out{margin-left:auto}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;gap:12px;justify-content:space-between;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;text-align:left}.kv{grid-template-columns:1fr}.kv dt{border:0;padding-bottom:0}.hb{grid-template-columns:minmax(80px,120px) minmax(0,1fr) 100px}}
+@media(max-width:700px){.who{display:none}#out{margin-left:auto}.top{flex-wrap:nowrap;padding-block:12px}.logo{font-size:22px}.logo small{font-size:12px}nav a{padding:10px 11px;font-size:15px}.stack td:first-child{display:block;text-align:left;padding:0 0 6px}.stack td:first-child::before{display:none}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;gap:12px;justify-content:space-between;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;text-align:left}.kv{grid-template-columns:1fr}.kv dt{border:0;padding-bottom:0}.hb{grid-template-columns:minmax(80px,120px) minmax(0,1fr) 100px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body class="out">
@@ -64,7 +64,7 @@ body.in #login,body.out #app{display:none}
 <div id="toast" role="status"></div>
 <script>
 {
-// Maniax Approvals v1.1 (29 Dec 2026). Backend: Google Apps Script web app on maniax.data@airmaniax.com.
+// Maniax Approvals v1.2 (29 Dec 2026). Backend: Google Apps Script web app on maniax.data@airmaniax.com.
 const API='https://script.google.com/macros/s/AKfycbz17bJ8zL5bhDlZ0HeifwLEFBYH2zr8FSq0Rj5VQOR28DGuj9rvBXVw4DTf_s0iNI5Qdw/exec';
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
