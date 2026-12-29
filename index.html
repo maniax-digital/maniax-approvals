@@ -64,7 +64,7 @@ body.in #login,body.out #app{display:none}
 <div id="toast" role="status"></div>
 <script>
 {
-// Maniax Approvals v1.0 (29 Dec 2026). Backend: Google Apps Script web app on maniax.data@airmaniax.com.
+// Maniax Approvals v1.1 (29 Dec 2026). Backend: Google Apps Script web app on maniax.data@airmaniax.com.
 const API='https://script.google.com/macros/s/AKfycbz17bJ8zL5bhDlZ0HeifwLEFBYH2zr8FSq0Rj5VQOR28DGuj9rvBXVw4DTf_s0iNI5Qdw/exec';
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -86,9 +86,10 @@ const step=n=>{$('f1').hidden=n!=1;$('f2').hidden=n!=2;(n==1?$('em'):$('cd')).fo
 $('f1').onsubmit=async e=>{e.preventDefault();const f=$('f1');f.classList.add('busy');$('e1').textContent='';try{await call('sendCode',{email:$('em').value.trim()});$('sentTo').textContent='We sent a code to '+$('em').value.trim()+'. It works for 10 minutes. Check your junk folder if it is not there.';step(2)}catch(err){$('e1').textContent=err.message}f.classList.remove('busy')};
 $('f2').onsubmit=async e=>{e.preventDefault();const f=$('f2');f.classList.add('busy');$('e2').textContent='';try{const j=await call('verifyCode',{email:$('em').value.trim(),code:$('cd').value.trim()});store.set('ma-token',j.token);$('cd').value='';await start()}catch(err){$('e2').textContent=err.message}f.classList.remove('busy')};
 $('back').onclick=()=>step(1);
-const logout=()=>{store.del('ma-token');B=null;document.body.className='out';step(1)};
+const logout=()=>{store.del('ma-token');B=null;L=null;T=null;R=null;form=null;$('main').innerHTML='<p class="empty">Loading.</p>';$('nav').innerHTML='';$('who').innerHTML='';document.body.className='out';step(1)};
 $('out').onclick=logout;
 async function start(){
+ $('main').innerHTML='<p class="empty">Loading.</p>';$('nav').innerHTML='';
  try{B=await call('boot')}catch(err){document.body.className='out';step(1);if(store.get('ma-token'))$('e1').textContent=err.message;return}
  document.body.className='in';$('who').innerHTML=`<b>${esc(B.me.name)}</b>${esc(roleName(B.me.role))}${B.me.park&&B.me.park!='HQ'?', '+esc(B.me.park):''}`;$('ver').textContent='v'+B.app.version;
  await refresh();render();
