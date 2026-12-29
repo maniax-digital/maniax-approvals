@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maniax Approvals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071e2b);--ink:light-dark(#072b3d,#eef4f8);--mut:light-dark(#53656f,#a3b7c3);--rule:light-dark(#dbe2e7,#1f4155);--soft:light-dark(#f1f5f8,#0d2c3e);--act:light-dark(#0a5582,#8ccbf0);--bar:light-dark(#0d6598,#4aa3d8);--org:#f7941d;--nav:linear-gradient(110deg,#062b3e,#0b5886);--good:light-dark(#1a7432,#6fd08a);--warn:light-dark(#9a5b00,#f5c26b);--bad:light-dark(#b42318,#ff9a8f);--badbg:light-dark(#fdecea,#3d1a18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}h2{font-size:20px;line-height:1.2;font-weight:800;margin:0}h3{font-size:16px;margin:0}p{margin:0}
+.mut{color:var(--mut)}.sm{font-size:14px}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+button,select,input,textarea,.btn{font:inherit;color:inherit;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:8px 14px;max-width:100%}
+textarea{width:100%;min-height:88px;resize:vertical}
+button,.btn{cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.go{background:var(--org);border-color:var(--org);color:#072b3d}.no{color:var(--bad);border-color:var(--bad)}a{color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}th{font-size:14px;font-weight:500;color:var(--mut)}td.n,th.n{text-align:right}
+tr[data-href]{cursor:pointer}tr[data-href]:hover{background:var(--soft)}
+.scroll{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--nav);color:#fff;border-bottom:4px solid var(--org)}
+.top{display:flex;gap:14px 24px;align-items:center;padding-block:16px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none;line-height:1;display:flex;flex-direction:column;gap:5px}.logo i{font-style:normal;color:var(--org)}.logo small{font-size:13px;font-weight:500;letter-spacing:0;opacity:.85}
+.who{margin-left:auto;text-align:right;font-size:14px;line-height:1.3}.who b{display:block}
+#out{background:#ffffff26;border-color:transparent;color:#fff}
+header :focus-visible{outline-color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:11px 14px;border-radius:8px 8px 0 0;position:relative}nav a:hover{background:#ffffff26}nav a[aria-current]{background:var(--bg);color:var(--ink)}
+nav .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--org);color:#072b3d;font-size:13px;margin-left:6px;padding:0 6px}
+main{padding:26px 0 60px}section{margin-top:30px}section>h2+*{margin-top:12px}
+.bar1{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:8px}.bar1 p{margin-top:8px;max-width:64ch}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:2px solid var(--ink);margin-top:20px}.kpi>div{padding:16px 16px 16px 0}.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;color:var(--mut)}
+.st{display:inline-flex;gap:7px;align-items:center;font-weight:600;font-size:14px;white-space:nowrap}.st::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--badbg);color:var(--bad);margin-left:6px;white-space:nowrap}
+.flag{border:1px solid var(--bad);border-left-width:6px;color:var(--bad);background:var(--badbg);border-radius:8px;padding:12px 16px;margin-top:18px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 44px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;background:var(--soft);padding:18px;border-radius:10px}.form label{font-size:14px;font-weight:500;display:block}.form input,.form select,.form textarea{display:block;width:100%;margin-top:4px;background:var(--bg)}.form .full{grid-column:1/-1}.form [hidden]{display:none}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}.types button{min-height:96px;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px 16px;border-radius:12px}.types button span{font-weight:400;font-size:14px;color:var(--mut)}.types button[aria-pressed=true]{border:2px solid var(--org);background:var(--soft)}
+.ck{display:grid;gap:8px;margin-top:10px}.ck label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.ck input{width:22px;min-height:22px;height:22px;padding:0;margin-top:2px;accent-color:var(--act);flex:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.steps div{flex:1 1 130px;border-radius:8px;padding:10px 12px;background:var(--soft);font-size:14px;border-top:4px solid var(--rule)}.steps b{display:block;font-size:15px}.steps .done{border-top-color:var(--good)}.steps .now{border-top-color:var(--org);background:light-dark(#fff4e2,#3a2a12)}.steps .stop{border-top-color:var(--bad)}
+.kv{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:0}.kv>*{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}.kv dt{color:var(--mut);font-size:14px}.kv dd{margin:0;white-space:pre-wrap}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:12px 0;border-bottom:1px solid var(--rule)}.tl ul{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--mut)}.tl ul li{padding:2px 0;border:0}
+.act{background:var(--soft);border-radius:12px;padding:18px;margin-top:30px;border:2px solid var(--org)}
+.hb{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 120px;gap:12px;align-items:center;padding:7px 0;font-variant-numeric:tabular-nums}.hb i{height:14px;border-radius:0 4px 4px 0;background:linear-gradient(var(--bar) 0 0) 0/var(--w) 100% no-repeat}.hb b{text-align:right;font-weight:600}
+#toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;max-width:calc(100vw - 32px)}#toast:empty{display:none}
+.err{color:var(--bad);font-weight:600;margin-top:10px}.err:empty{display:none}
+.busy{opacity:.6;pointer-events:none}
+.empty{padding:22px 0;color:var(--mut)}
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px;background:light-dark(#f4f6f8,#04141d)}
+.hero{background:linear-gradient(170deg,#062b3e,#0b5886);color:#fff;border-radius:20px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px}.hero h1{font-size:clamp(36px,5vw,56px)}.hero h1 i{font-style:normal;color:var(--org)}.hero p{max-width:42ch;color:#dbe8f0}
+.card{align-self:center;justify-self:center;width:min(100%,460px);background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 2px 14px #072b3d1f;display:grid;gap:14px}.card[hidden]{display:none}.card label{font-size:14px;font-weight:500}.card input{display:block;width:100%;margin-top:4px}
+body.in #login,body.out #app{display:none}
+@media(max-width:800px){#login{grid-template-columns:minmax(0,1fr);align-content:start}.hero{padding:24px}}
+@media(max-width:700px){.who{display:none}#out{margin-left:auto}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;gap:12px;justify-content:space-between;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;text-align:left}.kv{grid-template-columns:1fr}.kv dt{border:0;padding-bottom:0}.hb{grid-template-columns:minmax(80px,120px) minmax(0,1fr) 100px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body class="out">
+<div id="login"><div class="hero"><h1>Maniax <i>Approvals</i></h1><p>Raise, check and approve spend, contracts, deals and discounts for every Air Maniax and Street Maniax park, in one place.</p><p class="sm">Sign in with your work email. No passwords: we email you a 6-digit code.</p></div>
+<form class="card" id="f1"><h2>Sign in</h2><label>Work email<input id="em" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="name@airmaniax.com"></label><button class="go" type="submit">Email me a code</button><p class="err" id="e1" role="alert"></p></form>
+<form class="card" id="f2" hidden><h2>Enter your code</h2><p class="mut" id="sentTo"></p><label>6-digit code<input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="go" type="submit">Sign in</button><button type="button" id="back">Use another email</button><p class="err" id="e2" role="alert"></p></form>
+</div>
+<div id="app"><header><div class="wrap"><div class="top"><a class="logo" href="#todo"><span>Maniax <i>Approvals</i></span><small>Air Maniax and Street Maniax</small></a><div class="who" id="who"></div><button id="out" type="button">Log out</button></div><nav id="nav" aria-label="Main"></nav></div></header>
+<div class="wrap"><main id="main"><p class="empty">Loading.</p></main>
+<footer class="row sm mut" style="border-top:1px solid var(--rule);padding-block:18px;justify-content:space-between"><span>Every request ends with Munaf. Decisions are made here, never by email.</span><span id="ver"></span></footer></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+// Maniax Approvals v1.0 (29 Dec 2026). Backend: Google Apps Script web app on maniax.data@airmaniax.com.
+const API='https://script.google.com/macros/s/AKfycbz17bJ8zL5bhDlZ0HeifwLEFBYH2zr8FSq0Rj5VQOR28DGuj9rvBXVw4DTf_s0iNI5Qdw/exec';
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let B=null,L=null,T=null,form=null,tt;
+const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const money=n=>'AED '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const dt=x=>x?new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const dtt=x=>x?new Date(x).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const ago=x=>{if(!x)return'';const h=(Date.now()-x)/36e5;return h<1?'under an hour':h<48?Math.round(h)+' hours':Math.round(h/24)+' days'};
+async function call(action,data={}){
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:store.get('ma-token'),...data})});
+ const j=await r.json();
+ if(j.signin){logout();throw new Error(j.error)}
+ if(!j.ok)throw new Error(j.error||'Something went wrong.');
+ return j;
+}
+// ---------- sign in ----------
+const step=n=>{$('f1').hidden=n!=1;$('f2').hidden=n!=2;(n==1?$('em'):$('cd')).focus()};
+$('f1').onsubmit=async e=>{e.preventDefault();const f=$('f1');f.classList.add('busy');$('e1').textContent='';try{await call('sendCode',{email:$('em').value.trim()});$('sentTo').textContent='We sent a code to '+$('em').value.trim()+'. It works for 10 minutes. Check your junk folder if it is not there.';step(2)}catch(err){$('e1').textContent=err.message}f.classList.remove('busy')};
+$('f2').onsubmit=async e=>{e.preventDefault();const f=$('f2');f.classList.add('busy');$('e2').textContent='';try{const j=await call('verifyCode',{email:$('em').value.trim(),code:$('cd').value.trim()});store.set('ma-token',j.token);$('cd').value='';await start()}catch(err){$('e2').textContent=err.message}f.classList.remove('busy')};
+$('back').onclick=()=>step(1);
+const logout=()=>{store.del('ma-token');B=null;document.body.className='out';step(1)};
+$('out').onclick=logout;
+async function start(){
+ try{B=await call('boot')}catch(err){document.body.className='out';step(1);if(store.get('ma-token'))$('e1').textContent=err.message;return}
+ document.body.className='in';$('who').innerHTML=`<b>${esc(B.me.name)}</b>${esc(roleName(B.me.role))}${B.me.park&&B.me.park!='HQ'?', '+esc(B.me.park):''}`;$('ver').textContent='v'+B.app.version;
+ await refresh();render();
+}
+const roleName=r=>({manager:'Park manager',hq:'HQ staff',stephen:'Head of Operations',martin:'COO',munaf:'Founder, final approval',accounts:'Accounts',founder:'Founder'}[r]||r);
+async function refresh(){L=await call('list')}
+// ---------- helpers ----------
+const STAT={Open:'warn','Sent back':'bad',Approved:'good',Closed:'good',Rejected:'bad',Cancelled:'mut'};
+const statTxt=q=>q.status=='Open'?'Waiting for '+B.steps[q.stepKey].who:q.status=='Approved'?'Approved, to pay':q.status;
+const st=q=>`<span class="st ${STAT[q.status]||''}">${esc(statTxt(q))}</span>`;
+const urg=q=>q.urgent&&q.urgent!='No'?`<span class="pill">Urgent</span>`:'';
+const tbl=(h,rows,href,c='stack')=>rows.length?`<div class="scroll"><table class="${c}"><thead><tr>${h.map(x=>`<th${x[0]=='>'?' class="n"':''}>${x.replace('>','')}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr${href?` data-href="${href[i]}"`:''}>${r.map((v,j)=>`<td data-l="${h[j].replace('>','')}"${h[j][0]=='>'?' class="n"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+const reqRows=(a,cols)=>tbl(cols,a.map(q=>cols.map(c=>({Request:`<b>${esc(q.title)}</b>${urg(q)}<br><span class="sm mut">${esc(q.id)}, ${esc(B.types[q.type].name)}</span>`,Park:esc(q.park),'Raised by':esc(q.requesterName),'>Value, AED':Number(q.approved!=null&&q.stepKey=='accounts'?q.approved:q.value).toLocaleString('en-US'),Status:st(q),'Waiting':ago(q.waiting),Raised:dt(q.created)}[c]))),a.map(q=>'#r='+q.id));
+const kpis=a=>`<div class="kpi">${a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+const head=(t,s,x='')=>`<div class="bar1"><div><h1>${t}</h1>${s?`<p class="mut">${s}</p>`:''}</div><div class="row">${x}</div></div>`;
+// ---------- views ----------
+const V={
+ todo(){
+  const a=L.todo,isAcc=B.me.role=='accounts';
+  if(!['stephen','martin','munaf','accounts'].includes(B.me.role))return V.mine();
+  const tot=a.reduce((s,q)=>s+(isAcc?q.approved:q.value),0);
+  return head(a.length?`${a.length} ${a.length==1?'request is':'requests are'} waiting for you`:'Nothing is waiting for you',a.length?`${money(tot)} in total. ${isAcc?'Pay only the approved amount, then upload the receipt to close each one.':'Oldest first, urgent at the top. Open one to check it and decide.'}`:'You get a summary email when something arrives. Urgent requests come straight away.')+
+   (a.length?`<section>${reqRows(a,['Request','Park','Raised by','>Value, AED','Waiting'])}</section>`:'')}
+ ,mine(){
+  const a=L.mine,o=a.filter(q=>['Open','Approved','Sent back'].includes(q.status)),sb=a.filter(q=>q.status=='Sent back');
+  return head('My requests',sb.length?`<span class="bad"><b>${sb.length} sent back to you.</b> Open ${sb.length==1?'it':'them'} to fix and send again.</span>`:`${o.length} open. You get an email only if a request is sent back or rejected.`,B.canRaise?'<a class="btn go" href="#new">New request</a>':'')+
+   (a.length?`<section>${reqRows(a,['Request','Park','>Value, AED','Status','Raised'])}</section>`:`<p class="empty">You have not raised any requests yet.</p>`)}
+ ,all(){
+  const f=S.f,a=L.all.filter(q=>(f.park=='all'||q.park==f.park)&&(f.type=='all'||q.type==f.type)&&(f.st=='all'||(f.st=='open'?['Open','Approved','Sent back'].includes(q.status):q.status==f.st))&&(!f.q||(q.title+' '+q.id+' '+q.requesterName+' '+q.park).toLowerCase().includes(f.q.toLowerCase())));
+  const sel=(id,o,v)=>`<select id="${id}" aria-label="${id}">${o.map(([k,t])=>`<option value="${esc(k)}"${k==v?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  return head('All requests',`${a.length} shown. Click a row to open it.`)+`<div class="row" style="margin-top:14px"><input id="fq" type="search" placeholder="Search" value="${esc(f.q)}" aria-label="Search" style="flex:1 1 200px">${sel('fpk',[['all','All parks'],...B.parks.map(p=>[p,p])],f.park)}${sel('fty',[['all','All types'],...Object.entries(B.types).map(([k,t])=>[k,t.name])],f.type)}${sel('fst',[['open','Open'],['all','All statuses'],['Closed','Closed'],['Rejected','Rejected'],['Cancelled','Cancelled']],f.st)}</div>`+
+   (a.length?`<section style="margin-top:14px">${reqRows(a,['Request','Park','Raised by','>Value, AED','Status','Raised'])}</section>`:'<p class="empty">Nothing matches.</p>')}
+ ,tracker(){
+  if(!T)return'<p class="empty">Loading the spend tracker.</p>';
+  const t=T.totals,mx=a=>Math.max(1,...a.map(g=>g.requested));
+  const bars=a=>a.length?a.map(g=>`<div class="hb"><span>${esc(g.name)}</span><i style="--w:${g.requested/mx(a)*100}%"></i><b>${money(g.requested)}</b></div>`).join(''):'<p class="empty">No spend this month.</p>';
+  const grp=(a,first)=>tbl([first,'>Requests','>Requested','>Approved','>Paid','>Open'],a.map(g=>[esc(g.name),g.count,money(g.requested),money(g.approved),money(g.paid),money(g.open)]));
+  const mlab=m=>new Date(m+'-15').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  return head('Spend tracker',`Spend and contracts raised in ${mlab(T.month)}. Deals and discounts are counted separately.`,`<select id="tm" aria-label="Month">${T.months.map(m=>`<option value="${m}"${m==T.month?' selected':''}>${mlab(m)}</option>`).join('')}</select>`)+
+   kpis([['Requested',money(t.requested)],['Approved',money(t.approved)],['Paid',money(t.paid)],['Still open',money(t.open)],['Saved on approval',money(t.saved)],['Approved this year',money(t.yearApproved)]])+
+   kpis([['Spend requests',t.count],['Marked urgent',t.urgent],['Deals and venue hires',t.deals],['Approved deal value',money(t.dealValue)],['Discounts and free entry',t.discounts],['Approved discount value',money(t.discountValue)]])+
+   `<div class="two"><section><h2>By park</h2>${bars(T.byPark)}</section><section><h2>By category</h2>${bars(T.byCategory)}</section></div>`+
+   `<section><h2>Waiting for Munaf, oldest first</h2>${T.munafQueue.length?reqRows(T.munafQueue,['Request','Park','Raised by','>Value, AED','Waiting']):'<p class="empty">Nothing is waiting for Munaf.</p>'}</section>`+
+   `<section><h2>By park, in detail</h2>${grp(T.byPark,'Park')}</section><section><h2>By requester</h2>${grp(T.byRequester,'Requester')}</section>`+
+   `<section><h2>By vendor, all time</h2>${T.byVendor.length?tbl(['Vendor','>Requests','>Paid in total','>First price paid','>Last price paid','Last paid'],T.byVendor.map(v=>[esc(v.name),v.count,money(v.paid),v.first==null?'':money(v.first),v.last==null?'':money(v.last),dt(v.lastAt)])):'<p class="empty">No vendors yet.</p>'}</section>`+
+   (T.urgentBy.length?`<section><h2>Who marks requests urgent</h2>${tbl(['Requester','>Urgent this month'],T.urgentBy.map(g=>[esc(g.name),g.count]))}</section>`:'')}
+ ,new(){return newForm(null)}
+};
+let S={f:{park:'all',type:'all',st:'open',q:''}};
+// ---------- request form ----------
+function newForm(q){
+ if(!B.canRaise)return'<p class="empty">Your role does not raise requests.</p>';
+ form=form&&form.edit==(q&&q.id)?form:{type:q?q.type:'',edit:q?q.id:null,files:[],remove:[],q};
+ const ty=form.type,v=q||{},d=(q&&q.details)||{},parkLocked=B.me.role=='manager';
+ const types=Object.entries(B.types).map(([k,t])=>`<button type="button" data-a="type|${k}" aria-pressed="${ty==k}"${q?' disabled':''}><b>${esc(t.name)}</b><span>${{spend:'Buying something or paying for work. Needs a quote.',contract:'New contract, AMC or renewal. Needs a quote.',deal:'Private hire, exclusive use, school or corporate terms.',discount:'Discounts above normal, free entry, influencer passes.'}[k]}</span></button>`).join('');
+ let h=head(q?'Fix and send again: '+esc(q.id):'New request',q?'Change what was asked, then send it again. It starts again from the first check.':'Choose what kind of request it is.')+`<div class="types">${types}</div>`;
+ if(!ty)return h;
+ const inp=(id,l,t='text',val='',x='')=>`<label${x}>${l}<input id="${id}" type="${t}" value="${esc(val)}"${t=='number'?' min="0" step="0.01" inputmode="decimal"':''}></label>`;
+ const ta=(id,l,val='',x=' class="full"')=>`<label${x}>${l}<textarea id="${id}">${esc(val)}</textarea></label>`;
+ const sl=(id,l,o,val)=>`<label>${l}<select id="${id}">${o.map(x=>`<option${x==val?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ const park=parkLocked?`<label>Park<input id="park" value="${esc(B.me.park)}" readonly></label>`:sl('park','Park',B.parks,v.park||B.me.park||'HQ');
+ let f=park+inp('title',{spend:'What it is for',contract:'Contract for',deal:'Deal or booking',discount:'What it is'}[ty],'text',v.title,' class="full"')+sl('category','Category',B.categories[ty],v.category);
+ if(ty=='spend'||ty=='contract'){
+  f+=inp('vendor','Vendor','text',v.vendor)+inp('amount',ty=='contract'?'Contract value, AED including VAT':'Amount, AED including VAT','number',v.amount)+inp('qty','Quantity or scope','text',d.qty);
+  if(ty=='contract')f+=sl('kind','New or renewal',['New contract','Renewal','Change to a contract'],d.kind)+inp('start','Start date','date',d.start)+inp('end','End date','date',d.end)+inp('notice','Notice period','text',d.notice)+ta('terms','Payment terms',d.terms,'');
+  f+=ta('why','Why it is needed',d.why);
+ }else if(ty=='deal'){
+  f+=inp('vendor','Client or organisation','text',v.vendor)+inp('contact','Contact person and phone','text',d.contact)+inp('dates','Date or dates','text',d.dates)+inp('guests','Guests','text',d.guests)+inp('normal','Normal price, AED','number',d.normal)+inp('offered','Price offered, AED','number',d.offered)+inp('deposit','Deposit, AED','number',d.deposit)+sl('exclusive','Exclusive use of the park',['No','Yes'],d.exclusive)+ta('terms','Terms in full, including anything special',d.terms);
+ }else{
+  f+=inp('vendor','Who it is for','text',v.vendor)+inp('count','Number of tickets or guests','text',d.count)+inp('date','Date','date',d.date)+inp('normal','Normal value, AED','number',d.normal)+inp('valueGiven','Value given, AED','number',d.valueGiven)+ta('reason','Reason',d.reason);
+ }
+ f+=inp('neededBy','Needed by','date',v.neededBy?new Date(v.neededBy).toISOString().slice(0,10):'')+sl('urgent','Urgent',B.urgent,v.urgent||'No')+`<label class="full" id="urw"${(v.urgent||'No')=='No'?' hidden':''}>Why it is urgent<textarea id="urgentReason">${esc(v.urgentReason)}</textarea></label>`;
+ const quotes=B.types[ty].quotes,keep=q?q.files.filter(x=>!form.remove.includes(x.id)):[];
+ const fl=`<div class="full"><b>${quotes?'Quotes':'Supporting documents'}</b><p class="sm mut">${quotes?`One quote is needed. Above ${money(B.app.threeQuotesAbove)} three quotes are needed.`:'Optional, for example the client email or the influencer profile.'} PDF or photo, up to ${B.app.maxFileMb} MB each.</p>${keep.map(x=>`<div class="row sm" style="margin-top:6px">${esc(x.name)} <button type="button" data-a="rmold|${esc(x.id)}" style="min-height:34px">Remove</button></div>`).join('')}${form.files.map((x,i)=>`<div class="row sm" style="margin-top:6px">${esc(x.name)} <button type="button" data-a="rmnew|${i}" style="min-height:34px">Remove</button></div>`).join('')}<input id="files" type="file" multiple accept="application/pdf,image/*,.doc,.docx,.xls,.xlsx" style="margin-top:8px;width:100%"><p class="sm" id="qhint" style="margin-top:6px"></p></div>`;
+ const ck=B.checks.raise[ty].map((c,i)=>`<label><input type="checkbox" id="rk${i}"> ${esc(c)}</label>`).join('');
+ return h+`<form id="rf" class="form" style="margin-top:22px">${f}${fl}<div class="full"><b>Before you send</b><div class="ck">${ck}</div></div>${q?`<label class="full">Note on what you changed<textarea id="rnote"></textarea></label>`:''}<div class="full row"><button class="go" type="submit">${q?'Send again':'Send for approval'}</button>${q?`<a class="btn" href="#r=${esc(q.id)}">Back</a>`:''}</div><p class="err full" id="rerr" role="alert"></p></form>`;
+}
+const val=id=>{const e=$(id);return e?e.value.trim():''};
+function quoteHint(){
+ const h=$('qhint');if(!h||!B.types[form.type].quotes)return;
+ const amt=parseFloat(val('amount'))||0,keep=form.q?form.q.files.filter(x=>x.kind=='Quote'&&!form.remove.includes(x.id)).length:0,n=keep+form.files.length,need=amt>B.app.threeQuotesAbove?3:1;
+ h.className='sm '+(n>=need?'good':'bad');h.textContent=n>=need?`${n} ${n==1?'quote':'quotes'} attached. That is enough.`:`${n} of ${need} ${need==1?'quote':'quotes'} attached.`;
+}
+async function sendForm(){
+ const ty=form.type,err=$('rerr');err.textContent='';
+ const d={};['qty','why','kind','start','end','notice','terms','dates','guests','normal','offered','deposit','exclusive','contact','count','date','valueGiven','reason'].forEach(k=>{if($(k))d[k]=val(k)});
+ const fm={park:val('park'),title:val('title'),category:val('category'),vendor:val('vendor'),amount:val('amount'),neededBy:val('neededBy'),urgent:val('urgent'),urgentReason:val('urgentReason'),details:d};
+ const ticks=B.checks.raise[ty].map((_,i)=>$('rk'+i).checked);
+ const f=$('rf');f.classList.add('busy');
+ try{
+  if(form.edit){await call('resubmit',{id:form.edit,form:fm,ticks,files:form.files,removeFiles:form.remove,note:val('rnote')});toast('Sent again: '+form.edit);const id=form.edit;form=null;await refresh();location.hash='r='+id}
+  else{const j=await call('submit',{type:ty,form:fm,ticks,files:form.files});toast('Sent for approval: '+j.id);form=null;await refresh();location.hash='r='+j.id}
+ }catch(e){err.textContent=e.message;f.classList.remove('busy')}
+}
+const readFile=f=>new Promise((ok,no)=>{if(f.size>B.app.maxFileMb*1048576)return no(new Error(f.name+' is larger than '+B.app.maxFileMb+' MB.'));const r=new FileReader();r.onload=()=>ok({name:f.name,type:f.type,data:r.result});r.onerror=()=>no(new Error('Could not read '+f.name));r.readAsDataURL(f)});
+// ---------- one request ----------
+let R=null;
+async function openReq(id){$('main').innerHTML='<p class="empty">Loading '+esc(id)+'.</p>';try{R=await call('get',{id});drawReq()}catch(e){$('main').innerHTML=`<p class="err">${esc(e.message)}</p><p><a href="#todo">Back</a></p>`}}
+function drawReq(){
+ const q=R.q,ty=B.types[q.type],d=q.details||{};
+ const route=['raise',...q.route],names={raise:'Raised'},cur=q.status=='Closed'?route.length:q.step+1;
+ const steps=route.map((k,i)=>{const s=k=='raise'?{name:'Raised',who:q.requesterName}:B.steps[k];const c=i<cur?'done':i==cur&&['Open','Approved'].includes(q.status)?'now':i==cur&&['Rejected','Sent back'].includes(q.status)?'stop':'';return`<div class="${c}"><b>${esc(s.name)}</b>${esc(s.who)}</div>`}).join('');
+ const rows=[['Type',ty.name],['Park',q.park],['Category',q.category],[q.type=='deal'?'Client':q.type=='discount'?'For':'Vendor',q.vendor],['Raised by',q.requesterName+', '+dtt(q.created)]];
+ if(ty.pay){rows.push(['Amount asked',money(q.amount)]);if(q.approved!=null)rows.push(['Approved amount',money(q.approved)+(q.approved<q.amount?' (lower price set by Munaf)':'')]);if(q.paid!=null)rows.push(['Paid',money(q.paid)]);if(d.qty)rows.push(['Quantity or scope',d.qty]);if(q.type=='contract')rows.push(['Contract',[d.kind,d.start&&('from '+dt(d.start)),d.end&&('to '+dt(d.end)),d.notice&&('notice '+d.notice)].filter(Boolean).join(', ')],['Payment terms',d.terms]);rows.push(['Why it is needed',d.why])}
+ if(q.type=='deal')rows.push(['Contact',d.contact],['Dates',d.dates],['Guests',d.guests],['Normal price',money(d.normal)],['Price offered',money(d.offered)+(d.normal>0?`, ${Math.round((1-d.offered/d.normal)*100)}% below normal`:'')],['Deposit',money(d.deposit)],['Exclusive use',d.exclusive],['Terms',d.terms]);
+ if(q.type=='discount')rows.push(['Tickets or guests',d.count],['Date',d.date?dt(d.date):''],['Normal value',money(d.normal)],['Value given',money(d.valueGiven)],['Reason',d.reason]);
+ if(q.neededBy)rows.push(['Needed by',dt(q.neededBy)]);
+ if(q.urgent!='No')rows.push(['Urgent',q.urgent+'. '+(q.urgentReason||'')]);
+ if(q.recommendation)rows.push(["Martin's recommendation",q.recommendation]);
+ const kv=`<dl class="kv">${rows.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+ const files=q.files.length?q.files.map(f=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--rule)"><span style="flex:1"><b>${esc(f.kind)}</b> ${esc(f.name)}<br><span class="sm mut">${esc(f.by)}, ${dtt(f.at)}</span></span><button type="button" data-a="file|${esc(f.id)}">Open</button></div>`).join(''):'<p class="empty">No files.</p>';
+ const tl=q.checks.map(c=>`<li><b>${esc(c.action)}</b> by ${esc(c.who)} <span class="sm mut">${dtt(c.at)}</span>${c.note?`<p style="margin-top:4px">${esc(c.note)}</p>`:''}${c.ticks&&c.ticks.length?`<ul>${c.ticks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</li>`).join('');
+ const hist=R.history.length?tbl(['Request','Park','>Amount','Status','Raised'],R.history.map(h=>[`<b>${esc(h.title)}</b><br><span class="sm mut">${esc(h.id)}, ${esc(h.vendor)}</span>`,esc(h.park),money(h.paid!=null?h.paid:h.approved!=null?h.approved:h.amount),esc(h.status),dt(h.created)]),R.history.map(h=>'#r='+h.id)):'<p class="empty">No earlier requests for this vendor or item.</p>';
+ let h=`<p><a href="#${B.me.role=='manager'||B.me.role=='hq'?'mine':'todo'}">Back</a></p>`+head(esc(q.title)+urg(q),`${esc(q.id)}, ${esc(q.park)}. ${st(q)}`,`<b style="font-size:26px">${money(q.stepKey=='accounts'&&q.approved!=null?q.approved:q.value)}</b>`)+`<div class="steps">${steps}</div>`;
+ if(q.flags&&q.flags.length)h+=`<div class="flag">${q.flags.map(esc).join('<br>')}</div>`;
+ h+=actionPanel(q);
+ h+=`<div class="two"><section><h2>Details</h2>${kv}</section><section><h2>${ty.quotes?'Quotes and receipts':'Documents'}</h2>${files}${ty.pay?`<p class="sm mut" style="margin-top:12px">Approved spend at ${esc(q.park)} this month so far: <b>${money(R.parkSpend)}</b></p>`:''}</section></div>`;
+ h+=`<section><h2>Sign-offs</h2><ul class="tl">${tl}</ul></section>`;
+ if(ty.quotes)h+=`<section><h2>Price history</h2><p class="sm mut">Earlier requests for the same vendor or a similar item.</p>${hist}</section>`;
+ $('main').innerHTML=h;
+}
+function actionPanel(q){
+ if(R.isOwner&&q.status=='Sent back')return`<div class="act"><h2>Sent back to you</h2><p style="margin-top:6px">${esc((q.checks.filter(c=>c.action=='Sent back').pop()||{}).note)}</p><div class="row" style="margin-top:12px"><a class="btn go" href="#edit=${esc(q.id)}">Fix and send again</a><button type="button" class="no" data-a="cancel">Cancel the request</button></div></div>`;
+ if(R.isOwner&&q.status=='Open'&&q.approved==null&&!R.canAct)return`<div class="row" style="margin-top:18px"><button type="button" class="no" data-a="cancel">Cancel the request</button></div>`;
+ if(!R.canAct)return'';
+ const k=q.stepKey,list=(B.checks[k]||{})[q.type]||[],ck=list.map((c,i)=>`<label><input type="checkbox" id="ak${i}"> ${esc(c)}</label>`).join('');
+ if(k=='accounts')return`<div class="act"><h2>Pay and close</h2><p class="sm mut" style="margin-top:4px">Approved amount ${money(q.approved)} to ${esc(q.vendor)}. If the real cost is higher, enter it and the request goes back to Munaf.</p><div class="form" style="background:none;padding:0;margin-top:12px"><label>Amount paid, AED<input id="paid" type="number" min="0" step="0.01" inputmode="decimal" value="${q.approved}"></label><label>Invoice or receipt<input id="rcpt" type="file" accept="application/pdf,image/*"></label><label class="full">Note<textarea id="anote"></textarea></label></div><div class="ck">${ck}</div><div class="row" style="margin-top:14px"><button class="go" type="button" data-a="pay">Mark as paid and close</button></div><p class="err" id="aerr" role="alert"></p></div>`;
+ return`<div class="act"><h2>${esc(B.steps[k].name)}: your decision</h2><p class="sm mut" style="margin-top:4px">Tick every box to approve. To send back or reject, write the reason in the note.</p><div class="ck">${ck}</div>${k=='martin'?`<label style="display:block;margin-top:14px;font-weight:500">Recommendation for Munaf<textarea id="arec"></textarea></label>`:''}${k=='munaf'&&B.types[q.type].pay?`<label style="display:block;margin-top:14px;font-weight:500">Approve at a lower price (optional), AED<input id="alow" type="number" min="0" step="0.01" inputmode="decimal" style="display:block;width:min(100%,260px);margin-top:4px" placeholder="Empty = ${money(q.amount)}"></label>`:''}<label style="display:block;margin-top:14px;font-weight:500">Note<textarea id="anote"></textarea></label><div class="row" style="margin-top:14px"><button class="go" type="button" data-a="approve">Approve</button><button type="button" data-a="sendBack">Send back</button><button type="button" class="no" data-a="reject">Reject</button></div><p class="err" id="aerr" role="alert"></p></div>`;
+}
+async function decide(kind){
+ const q=R.q,list=(B.checks[q.stepKey]||{})[q.type]||[],ticks=list.map((_,i)=>!!($('ak'+i)&&$('ak'+i).checked)),box=document.querySelector('.act');box.classList.add('busy');$('aerr').textContent='';
+ try{
+  if(kind=='pay'){const f=$('rcpt').files[0],files=f?[await readFile(f)]:[];const j=await call('pay',{id:q.id,paid:val('paid'),ticks,files,note:val('anote')});toast(j.back?'Higher cost, sent back to Munaf':'Paid and closed')}
+  else{await call(kind,{id:q.id,ticks,note:val('anote'),recommendation:val('arec'),lower:val('alow')});toast({approve:'Approved',sendBack:'Sent back to the requester',reject:'Rejected'}[kind]+': '+q.id)}
+  await refresh();location.hash=B.me.role=='manager'||B.me.role=='hq'?'mine':'todo';
+ }catch(e){$('aerr').textContent=e.message;box.classList.remove('busy')}
+}
+async function openFile(fid){
+ const w=window.open('','_blank');
+ try{const j=await call('file',{id:R.q.id,fileId:fid});const b=await (await fetch('data:'+j.type+';base64,'+j.data)).blob(),u=URL.createObjectURL(b);if(w)w.location=u;else location.href=u}catch(e){if(w)w.close();toast(e.message)}
+}
+// ---------- render ----------
+const TABS=()=>[['todo','To do',['stephen','martin','munaf','accounts'].includes(B.me.role)?L.todo.length:0,['stephen','martin','munaf','accounts'].includes(B.me.role)],['mine','My requests',L.mine.filter(q=>q.status=='Sent back').length,B.canRaise],['new','New request',0,B.canRaise],['all','All requests',0,B.seeAll],['tracker','Spend tracker',0,B.seeAll]].filter(t=>t[3]);
+async function render(){
+ if(!B||!L)return;
+ const h=location.hash.slice(1),tabs=TABS(),home=tabs[0][0];
+ let k=h.split('=')[0];
+ const cur=k=='r'||k=='edit'?null:tabs.some(t=>t[0]==k)?k:home;
+ $('nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}"${t[0]==cur?' aria-current="page"':''}>${t[1]}${t[2]?`<span class="cnt">${t[2]}</span>`:''}</a>`).join('');
+ if(k=='r')return openReq(decodeURIComponent(h.slice(2)));
+ if(k=='edit'){const id=decodeURIComponent(h.slice(5));if(!R||R.q.id!=id)R=await call('get',{id});form=null;form={type:R.q.type,edit:id,files:[],remove:[],q:R.q};$('main').innerHTML=newForm(R.q);quoteHint();return}
+ if(cur=='tracker'&&!T){$('main').innerHTML=V.tracker();try{T=await call('tracker',{})}catch(e){$('main').innerHTML=`<p class="err">${esc(e.message)}</p>`;return}}
+ if(cur=='new'&&!form)form=null;
+ $('main').innerHTML=V[cur]();quoteHint();
+}
+addEventListener('hashchange',async()=>{const k=location.hash.slice(1).split('=')[0];if(k=='tracker')T=null;if(k!='new'&&k!='edit')form=null;else if(k=='new'&&form&&form.edit)form=null;if(['todo','mine','all'].includes(k))try{await refresh()}catch(e){}render();scrollTo(0,0)});
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-a]');
+ if(a){const[k,x]=a.dataset.a.split('|');
+  if(k=='type'){form={type:x,edit:null,files:[],remove:[],q:null};$('main').innerHTML=newForm(null);quoteHint();return}
+  if(k=='rmnew'){form.files.splice(+x,1);redrawForm();return}
+  if(k=='rmold'){form.remove.push(x);redrawForm();return}
+  if(k=='file')return openFile(x);
+  if(k=='cancel'){if(!confirmBox(a))return;try{await call('cancel',{id:R.q.id});toast('Cancelled: '+R.q.id);await refresh();location.hash='mine'}catch(err){toast(err.message)}return}
+  if(['approve','sendBack','reject','pay'].includes(k))return decide(k);
+ }
+ const t=e.target.closest('tr[data-href]');if(t&&!e.target.closest('a,button'))location.hash=t.dataset.href;
+});
+// a second click confirms, so no browser pop-up is needed
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Click again to cancel it';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Cancel the request'}},5000);return false}
+function redrawForm(){const keep={};document.querySelectorAll('#rf input:not([type=file]):not([type=checkbox]),#rf select,#rf textarea').forEach(e=>keep[e.id]=e.value);const ck={};document.querySelectorAll('#rf input[type=checkbox]').forEach(e=>ck[e.id]=e.checked);$('main').innerHTML=newForm(form.q);Object.entries(keep).forEach(([k,v])=>{if($(k))$(k).value=v});Object.entries(ck).forEach(([k,v])=>{if($(k))$(k).checked=v});$('urw')&&($('urw').hidden=val('urgent')=='No');quoteHint()}
+document.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.id=='files'){try{for(const f of t.files)form.files.push(await readFile(f))}catch(err){toast(err.message)}redrawForm();return}
+ if(t.id=='urgent'){$('urw').hidden=t.value=='No';return}
+ if(t.id=='fpk'||t.id=='fty'||t.id=='fst'){S.f[{fpk:'park',fty:'type',fst:'st'}[t.id]]=t.value;render();return}
+ if(t.id=='tm'){$('main').classList.add('busy');try{T=await call('tracker',{month:t.value})}catch(err){toast(err.message)}$('main').classList.remove('busy');render()}
+});
+document.addEventListener('input',e=>{if(e.target.id=='amount')quoteHint();if(e.target.id=='fq'){S.f.q=e.target.value;const p=e.target.selectionStart;render();const i=$('fq');i.focus();i.setSelectionRange(p,p)}});
+document.addEventListener('submit',e=>{if(e.target.id=='rf'){e.preventDefault();sendForm()}});
+if(store.get('ma-token'))start();else step(1);
+}
+</script>
+</body></html>
